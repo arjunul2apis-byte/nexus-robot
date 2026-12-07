@@ -1,0 +1,10 @@
+{
+  "name": "NEXUS — Robot Control",
+  "short_name": "NEXUS",
+  "description": "Professional control dashboard for the NEXUS humanoid robot.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07131f",
+  "theme_color": "#07131f",
+  "orientation": "portrait"
+}
