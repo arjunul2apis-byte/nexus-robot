@@ -1,9 +1,62 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07131f"><title>NEXUS — Assistant</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="assistant.css"></head><body>
-<header class="topbar"><a class="back-link" href="index.html">←</a><div class="brand"><div class="brand-mark">N</div><div><h1>NEXUS</h1><p>AI ASSISTANT</p></div></div><span class="demo-badge">LOCAL DEMO</span></header>
-<main class="assistant-main"><section class="assistant-title"><p class="eyebrow">INTELLIGENCE SYSTEM</p><h2>Talk to NEXUS</h2><p class="muted">Type a message or use your browser's voice input.</p></section>
-<section class="chat-card"><div class="chat-head"><span class="online-dot"></span><div><strong>NEXUS Assistant</strong><small>Prototype mode · not connected to an AI service</small></div><button id="clearBtn" class="clear-btn">Clear</button></div>
-<div id="messages" class="messages" aria-live="polite"><div class="bubble bot"><b>NEXUS</b><p>Hello! I'm NEXUS. This is my first assistant prototype. I can demonstrate a few basic replies. A full AI connection will be added later.</p></div></div>
-<form id="chatForm" class="composer"><input id="messageInput" type="text" placeholder="Message NEXUS…" autocomplete="off" maxlength="500" required><button class="send-btn" type="submit">➤</button></form>
-<div class="voice-row"><button id="micBtn" class="voice-btn">🎙 Speak</button><button id="speakToggle" class="voice-btn">🔊 Voice replies: ON</button></div><p id="voiceStatus" class="voice-status">Voice input depends on browser support and microphone permission.</p></section>
-<div class="disclaimer">Prototype note: replies are simple local demo responses. No message is sent to an online AI service. Don't enter passwords or private information.</div></main>
-<nav class="bottom-nav"><a class="nav-item" href="index.html"><span>⌂</span>Home</a><button class="nav-item active"><span>◉</span>Assistant</button><a class="nav-item" href="index.html"><span>✣</span>Control</a><a class="nav-item" href="index.html"><span>▣</span>Vision</a><a class="nav-item" href="index.html"><span>◷</span>History</a></nav><script src="assistant.js?v=4"></script>body></html>
+<!doctype html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07131f">
+<title>NEXUS — AI Assistant</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant.css">
+</head><body><header class="topbar">
+  <a class="back-link" href="index.html">←</a>
+  <div class="brand">
+    <div class="brand-mark">N</div>
+    <div>
+      <h1>NEXUS</h1>
+      <p>AI ASSISTANT</p>
+    </div>
+  </div>
+  <span class="demo-badge">CLOUD AI</span>
+</header><main class="assistant-main"><section class="assistant-title">
+  <p class="eyebrow">INTELLIGENCE SYSTEM</p>
+  <h2>Talk to NEXUS</h2>
+  <p class="muted">Your intelligent assistant is ready.</p>
+</section><section class="chat-card"><div class="chat-head">
+  <span class="online-dot"></span>
+  <div>
+    <strong>NEXUS AI</strong>
+    <small>Cloud AI assistant</small>
+  </div>
+  <button id="clearBtn" class="clear-btn">Clear</button>
+</div><div id="messages" class="messages" aria-live="polite">
+  <div class="bubble bot">
+    <b>NEXUS</b>
+    <p>Hello! I am NEXUS, your AI assistant. How can I help you today?</p>
+  </div>
+</div><form id="chatForm" class="composer">
+  <input
+    id="messageInput"
+    type="text"
+    placeholder="Message NEXUS..."
+    autocomplete="off"
+    maxlength="500"
+    required
+  >
+  <button class="send-btn" type="submit">➤</button>
+</form><div class="voice-row">
+  <button id="micBtn" class="voice-btn">🎙 Speak</button>
+  <button id="speakToggle" class="voice-btn">🔊 Voice replies: ON</button>
+</div><p id="voiceStatus" class="voice-status">
+  Voice input depends on browser support and microphone permission.
+</p></section><div class="disclaimer">
+  NEXUS AI connects through a cloud service. Avoid entering passwords or private information.
+</div></main><nav class="bottom-nav">
+  <a class="nav-item" href="index.html"><span>⌂</span>Home</a>
+  <button class="nav-item active"><span>◉</span>Assistant</button>
+  <a class="nav-item" href="index.html"><span>✣</span>Control</a>
+  <a class="nav-item" href="index.html"><span>▣</span>Vision</a>
+  <a class="nav-item" href="index.html"><span>◷</span>History</a>
+</nav><script src="assistant.js?v=5"></script></body>
+</html>
