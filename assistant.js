@@ -1,138 +1,145 @@
-const messages = document.getElementById('messages');
-const form = document.getElementById('chatForm');
-const input = document.getElementById('messageInput');
-const status = document.getElementById('voiceStatus');
-const mic = document.getElementById('micBtn');
-const toggle = document.getElementById('speakToggle');
+const API_URL =
+  "https://nexus-robot-j8njq3iyg-arj7n.vercel.app/api/chat";
 
-const WORKER_URL = 'https://delicate-surf-0de0.arjunul2apis-ef5.workers.dev/';
+const messages = document.getElementById("messages");
+const form = document.getElementById("chatForm");
+const input = document.getElementById("messageInput");
+const status = document.getElementById("voiceStatus");
+const mic = document.getElementById("micBtn");
+const toggle = document.getElementById("speakToggle");
 
 let voiceReplies = true;
+let busy = false;
 
 function addBubble(text, who) {
-const box = document.createElement('div');
-box.className = 'bubble ' + who;
-
-const label = document.createElement('b');
-label.textContent = who === 'user' ? 'YOU' : 'NEXUS';
-
-const p = document.createElement('p');
-p.textContent = text;
-
-box.append(label, p);
-messages.appendChild(box);
-messages.scrollTop = messages.scrollHeight;
-}
-
-function speak(text) {
-if (!voiceReplies || !('speechSynthesis' in window)) return;
-
-window.speechSynthesis.cancel();
-
-const utterance = new SpeechSynthesisUtterance(text);
-utterance.lang = 'en-IN';
-window.speechSynthesis.speak(utterance);
+  const bubble = document.createElement("div");
+  bubble.className = who === "user" ? "user-message" : "bot-message";
+  bubble.textContent = text;
+  messages.appendChild(bubble);
+  messages.scrollTop = messages.scrollHeight;
 }
 
 async function askNexus(message) {
-const response = await fetch(WORKER_URL, {
-method: 'POST',
-headers: {
-'Content-Type': 'application/json'
-},
-body: JSON.stringify({ message })
+  if (busy) return;
+
+  busy = true;
+  status.textContent = "NEXUS is thinking...";
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "AI connection failed.");
+    }
+
+    if (!data.reply) {
+      throw new Error("NEXUS received an empty reply.");
+    }
+
+    addBubble(data.reply, "bot");
+
+    if (voiceReplies) {
+      speak(data.reply);
+    }
+
+    status.textContent = "NEXUS is ready.";
+
+  } catch (error) {
+    console.error("NEXUS error:", error);
+    addBubble(
+      "Sorry! I couldn't connect to my AI brain. Please try again.",
+      "bot"
+    );
+    status.textContent = "Connection error.";
+  } finally {
+    busy = false;
+  }
+}
+
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const message = input.value.trim();
+
+  if (!message || busy) return;
+
+  addBubble(message, "user");
+  input.value = "";
+
+  askNexus(message);
 });
 
-if (!response.ok) {
-throw new Error('Worker returned HTTP ' + response.status);
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "en-IN";
+  speech.rate = 1;
+
+  window.speechSynthesis.speak(speech);
 }
 
-const data = await response.json();
+if ("webkitSpeechRecognition" in window ||
+    "SpeechRecognition" in window) {
 
-if (!data.reply) {
-throw new Error('No reply received from the AI service.');
-}
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
 
-return data.reply;
-}
+  const recognition = new SpeechRecognition();
 
-form.addEventListener('submit', async (event) => {
-event.preventDefault();
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  recognition.lang = "en-IN";
 
-const message = input.value.trim();
-if (!message) return;
+  mic.addEventListener("click", function () {
+    try {
+      recognition.start();
+      status.textContent = "Listening...";
+    } catch (error) {
+      status.textContent = "Microphone is busy.";
+    }
+  });
 
-addBubble(message, 'user');
-input.value = '';
+  recognition.onresult = function (event) {
+    const transcript =
+      event.results[0][0].transcript;
 
-const waiting = document.createElement('div');
-waiting.className = 'bubble bot';
-waiting.textContent = 'NEXUS is thinking...';
-messages.appendChild(waiting);
-messages.scrollTop = messages.scrollHeight;
+    input.value = transcript;
+    form.requestSubmit();
+  };
 
-try {
-const reply = await askNexus(message);
-waiting.remove();
-addBubble(reply, 'bot');
-speak(reply);
-} catch (error) {
-waiting.remove();
-addBubble(
-'I could not connect to my AI service. Please check the Worker deployment and internet connection, then try again.',
-'bot'
-);
-console.error(error);
-}
-});
+  recognition.onerror = function () {
+    status.textContent = "Voice recognition error.";
+  };
 
-document.getElementById('clearBtn').onclick = () => {
-messages.innerHTML = '';
-addBubble('Chat cleared. What would you like to ask?', 'bot');
-};
+  recognition.onend = function () {
+    if (!busy) status.textContent = "NEXUS is ready.";
+  };
 
-toggle.onclick = () => {
-voiceReplies = !voiceReplies;
-toggle.textContent = voiceReplies
-? '🔊 Voice replies: ON'
-: '🔇 Voice replies: OFF';
-
-if (!voiceReplies && 'speechSynthesis' in window) {
-window.speechSynthesis.cancel();
-}
-};
-
-const SpeechRecognition =
-window.SpeechRecognition || window.webkitSpeechRecognition;
-
-if (SpeechRecognition) {
-const recognition = new SpeechRecognition();
-recognition.lang = 'en-IN';
-recognition.interimResults = false;
-
-recognition.onstart = () => {
-status.textContent = 'Listening… speak now.';
-};
-
-recognition.onerror = () => {
-status.textContent = 'Microphone unavailable. You can type instead.';
-};
-
-recognition.onresult = (event) => {
-input.value = event.results[0][0].transcript;
-status.textContent = 'Speech recognised. Tap Send to submit.';
-};
-
-mic.onclick = () => {
-try {
-recognition.start();
-} catch (error) {
-status.textContent = 'Voice input is already active.';
-}
-};
 } else {
-mic.disabled = true;
-mic.textContent = '🎙 Voice input unavailable';
-status.textContent =
-'Speech recognition is not supported here. You can still type.';
+  mic.disabled = true;
+  status.textContent = "Voice input is not supported.";
 }
+
+if (toggle) {
+  toggle.addEventListener("change", function () {
+    voiceReplies = toggle.checked;
+
+    if (!voiceReplies) {
+      window.speechSynthesis.cancel();
+    }
+  });
+}
+
+status.textContent = "NEXUS is ready.";
