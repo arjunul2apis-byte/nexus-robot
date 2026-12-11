@@ -1,5 +1,5 @@
 const API_URL =
-  "https://nexus-robot-j8njq3iyg-arj7n.vercel.app/api/chat";
+  "https://nexus-robot-eta.vercel.app/api/chat";
 
 const messages = document.getElementById("messages");
 const form = document.getElementById("chatForm");
