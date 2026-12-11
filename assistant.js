@@ -147,4 +147,4 @@ if ("webkitSpeechRecognition" in window ||
   status.textContent = "Voice input is not supported.";
 }
 
-status.textContent = "NEXUS is ready.";
+status.textContent =;
