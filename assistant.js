@@ -1,5 +1,5 @@
-const API_URL =
-  "https://nexus-robot-eta.vercel.app/api/chat";
+
+const API_URL = "https://nexus-robot-eta.vercel.app/api/chat";
 
 const messages = document.getElementById("messages");
 const form = document.getElementById("chatForm");
@@ -7,6 +7,7 @@ const input = document.getElementById("messageInput");
 const status = document.getElementById("voiceStatus");
 const mic = document.getElementById("micBtn");
 const toggle = document.getElementById("speakToggle");
+const clearBtn = document.getElementById("clearBtn");
 
 let voiceReplies = true;
 let busy = false;
@@ -41,7 +42,7 @@ async function askNexus(message) {
     }
 
     if (!data.reply) {
-      throw new Error("NEXUS received an empty reply.");
+      throw new Error("Empty AI response.");
     }
 
     addBubble(data.reply, "bot");
@@ -52,22 +53,17 @@ async function askNexus(message) {
 
     status.textContent = "NEXUS is ready.";
 
-} catch (error) {
-  console.error("NEXUS error:", error);
-  addBubble(
-    "Connection error: " + error.message,
-    "bot"
-  );
-  status.textContent = "Connection error.";
-}
-    );
+  } catch (error) {
+    console.error("NEXUS error:", error);
+    addBubble("Connection error: " + error.message, "bot");
     status.textContent = "Connection error.";
+
   } finally {
     busy = false;
   }
 }
 
-form.addEventListener("submit", function (event) {
+form.addEventListener("submit", function(event) {
   event.preventDefault();
 
   const message = input.value.trim();
@@ -92,6 +88,25 @@ function speak(text) {
   window.speechSynthesis.speak(speech);
 }
 
+if (toggle) {
+  toggle.addEventListener("click", function() {
+    voiceReplies = !voiceReplies;
+    toggle.textContent = voiceReplies
+      ? "🔊 Voice replies: ON"
+      : "🔇 Voice replies: OFF";
+
+    if (!voiceReplies) {
+      window.speechSynthesis.cancel();
+    }
+  });
+}
+
+if (clearBtn) {
+  clearBtn.addEventListener("click", function() {
+    messages.innerHTML = "";
+  });
+}
+
 if ("webkitSpeechRecognition" in window ||
     "SpeechRecognition" in window) {
 
@@ -105,7 +120,7 @@ if ("webkitSpeechRecognition" in window ||
   recognition.interimResults = false;
   recognition.lang = "en-IN";
 
-  mic.addEventListener("click", function () {
+  mic.addEventListener("click", function() {
     try {
       recognition.start();
       status.textContent = "Listening...";
@@ -114,35 +129,22 @@ if ("webkitSpeechRecognition" in window ||
     }
   });
 
-  recognition.onresult = function (event) {
-    const transcript =
-      event.results[0][0].transcript;
-
-    input.value = transcript;
+  recognition.onresult = function(event) {
+    input.value = event.results[0][0].transcript;
     form.requestSubmit();
   };
 
-  recognition.onerror = function () {
+  recognition.onerror = function() {
     status.textContent = "Voice recognition error.";
   };
 
-  recognition.onend = function () {
+  recognition.onend = function() {
     if (!busy) status.textContent = "NEXUS is ready.";
   };
 
 } else {
   mic.disabled = true;
   status.textContent = "Voice input is not supported.";
-}
-
-if (toggle) {
-  toggle.addEventListener("change", function () {
-    voiceReplies = toggle.checked;
-
-    if (!voiceReplies) {
-      window.speechSynthesis.cancel();
-    }
-  });
 }
 
 status.textContent = "NEXUS is ready.";
