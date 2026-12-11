@@ -148,3 +148,4 @@ if ("webkitSpeechRecognition" in window ||
 }
 
 status.textContent =;
+alert("NEXUS JavaScript loaded!");
