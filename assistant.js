@@ -52,11 +52,14 @@ async function askNexus(message) {
 
     status.textContent = "NEXUS is ready.";
 
-  } catch (error) {
-    console.error("NEXUS error:", error);
-    addBubble(
-      "Sorry! I couldn't connect to my AI brain. Please try again.",
-      "bot"
+} catch (error) {
+  console.error("NEXUS error:", error);
+  addBubble(
+    "Connection error: " + error.message,
+    "bot"
+  );
+  status.textContent = "Connection error.";
+}
     );
     status.textContent = "Connection error.";
   } finally {
