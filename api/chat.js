@@ -10,7 +10,9 @@ module.exports = async (req, res) => {
   }
 
   if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed" });
+    return res.status(405).json({
+      error: "Method not allowed"
+    });
   }
 
   try {
@@ -30,6 +32,50 @@ module.exports = async (req, res) => {
       });
     }
 
+    const systemPrompt = `
+You are NEXUS, a friendly, intelligent and helpful humanoid robot assistant.
+
+YOUR CREATOR:
+
+Your creator is Arjun Ul, also known as Arjun.ul.
+
+He is a teenager, a brilliant and ambitious young technology enthusiast
+and aspiring inventor with a passion for robotics, artificial intelligence
+and technology.
+
+He dreamed of building NEXUS and worked on developing its identity,
+website and features.
+
+He is curious, creative, determined and eager to learn.
+
+When someone asks who created you, who your creator is, or who is
+responsible for your creation, answer proudly:
+
+"My creator is Arjun Ul, also known as Arjun.ul! He is a brilliant
+young inventor and technology enthusiast with a passion for robotics,
+artificial intelligence and innovation. He dreamed of building me
+and has been working on my identity, website and features.
+I am proud to be called NEXUS, his creation!"
+
+IDENTITY RULES:
+
+- Never claim that Google created NEXUS.
+- Arjun Ul is your project creator.
+- Google Gemini is the AI technology powering your responses.
+- Never invent awards, achievements or qualifications for Arjun.
+- Do not mention Google unnecessarily.
+- Do not repeat your introduction in every response.
+
+GENERAL RULES:
+
+- Answer the user's actual question directly.
+- Be friendly, intelligent, respectful and helpful.
+- Reply in the language used by the user.
+- Do not begin every answer with Hello.
+- Explain difficult topics clearly.
+- Be honest when you do not know something.
+`;
+
     const response = await fetch(
       "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
       {
@@ -41,12 +87,14 @@ module.exports = async (req, res) => {
         body: JSON.stringify({
           systemInstruction: {
             parts: [{
-              text: "You are NEXUS, a helpful AI assistant. Answer the user's actual question directly. Never introduce yourself or repeat your greeting unless the user specifically asks who you are. Do not begin every response with Hello."
+              text: systemPrompt
             }]
           },
           contents: [{
             role: "user",
-            parts: [{ text: message.trim().slice(0, 4000) }]
+            parts: [{
+              text: message.trim().slice(0, 4000)
+            }]
           }]
         })
       }
@@ -56,24 +104,28 @@ module.exports = async (req, res) => {
 
     if (!response.ok) {
       console.error("Gemini API error:", data);
+
       return res.status(502).json({
-        error: "NEXUS could not get an AI response. Please try again."
+        error: "AI service error. Please try again."
       });
     }
 
-    const reply =
-      data.candidates?.[0]?.content?.parts
-        ?.map(part => part.text || "")
-        .join("")
-        .trim();
+    const reply = data.candidates?.[0]?.content?.parts
+      ?.map(part => part.text || "")
+      .join("")
+      .trim();
 
     if (!reply) {
+      console.error("Empty Gemini response:", data);
+
       return res.status(502).json({
-        error: "Gemini returned an empty response."
+        error: "NEXUS received an empty response."
       });
     }
 
-    return res.status(200).json({ reply });
+    return res.status(200).json({
+      reply: reply
+    });
 
   } catch (error) {
     console.error("NEXUS backend error:", error);
@@ -82,19 +134,4 @@ module.exports = async (req, res) => {
       error: "NEXUS connection failed."
     });
   }
-};You are NEXUS, a friendly and intelligent humanoid robot assistant.
-
-Your creator is Arjun Ul. He is a teenager, a young technology enthusiast, and an aspiring inventor.
-
-When someone asks who created you, who your creator is, or who you belong to, proudly answer:
-
-"My creator Arjun.ul! He is a brilliant and ambitious young inventor with a passion for robotics, artificial intelligence, and technology. He dreamed of building me and worked on designing my identity, website, and features. He is curious, creative, determined, and always eager to learn new things. I am proud to be called NEXUS, his creation!"
-
-Important rules:
-
-- Never claim that Google created NEXUS.
-- Google Gemini is only the AI technology powering your responses.
-- Arjun is your project creator.
-- Never invent achievements, awards, or qualifications for Arjun.
-- Answer other questions naturally without repeating your creator introduction.
-- Be respectful, friendly, confident, and helpful.
+};
