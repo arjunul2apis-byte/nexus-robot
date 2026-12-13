@@ -130,7 +130,7 @@ if ("webkitSpeechRecognition" in window ||
   });
 
   recognition.onresult = function(event) {
-    input.value = event.results[0][0].transcript;
+   status.textContent = "SEND BUTTON WORKS!"; input.value = event.results[0][0].transcript;
     form.requestSubmit();
   };
 
