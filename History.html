@@ -1,1 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07131f">
+<title>NEXUS — History</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant.css">
+<link rel="stylesheet" href="history.css">
+</head>
+<body>
 
+<header class="topbar">
+  <a class="back-link" href="assistant.html">←</a>
+  <div class="brand">
+    <div class="brand-mark">N</div>
+    <div>
+      <h1>NEXUS</h1>
+      <p>CONVERSATION HISTORY</p>
+    </div>
+  </div>
+</header>
+
+<main class="assistant-main">
+  <section class="assistant-title">
+    <p class="eyebrow">MEMORY SYSTEM</p>
+    <h2>Conversations</h2>
+    <p class="muted">Your previous conversations with NEXUS.</p>
+  </section>
+
+  <section id="historyList" class="history-list"></section>
+
+  <button id="deleteAllBtn" class="clear-btn">
+    Delete All History
+  </button>
+</main>
+
+<nav class="bottom-nav">
+  <a class="nav-item" href="index.html"><span>⌂</span>Home</a>
+  <a class="nav-item" href="assistant.html"><span>◉</span>Assistant</a>
+  <a class="nav-item" href="index.html"><span>✣</span>Control</a>
+  <a class="nav-item" href="index.html"><span>▣</span>Vision</a>
+  <a class="nav-item active" href="history.html"><span>◷</span>History</a>
+</nav>
+
+<script src="history.js"></script>
+</body>
+</html>
