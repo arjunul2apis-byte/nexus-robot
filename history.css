@@ -1,1 +1,57 @@
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 20px 0;
+}
 
+.history-item {
+  background: #0d2030;
+  border: 1px solid #19364b;
+  border-radius: 14px;
+  padding: 18px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.history-item:hover {
+  border-color: #00c8ff;
+}
+
+.history-item h3 {
+  color: #eaf8ff;
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.history-item p {
+  color: #91a9ba;
+  margin: 0;
+  font-size: 13px;
+}
+
+.history-item small {
+  color: #00c8ff;
+  display: block;
+  margin-top: 12px;
+}
+
+.history-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.history-actions button {
+  background: #142e40;
+  color: #eaf8ff;
+  border: 1px solid #29485e;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.empty-history {
+  text-align: center;
+  padding: 40px 15px;
+  color: #91a9ba;
+}
