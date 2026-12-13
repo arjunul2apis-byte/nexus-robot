@@ -45,7 +45,10 @@ async function askNexus(message) {
       throw new Error("Empty AI response.");
     }
 
-    addBubble(data.reply, "bot");
+    const reply = data.reply;
+addBubble(reply, "bot");
+messages.scrollTop = messages.scrollHeight;
+  
 
     if (voiceReplies) {
       speak(data.reply);
