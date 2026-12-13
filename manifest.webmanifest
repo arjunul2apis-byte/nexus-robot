@@ -3,25 +3,24 @@
 "name": "NEXUS — AI Robot Assistant",
 "short_name": "NEXUS",
 "description": "Your personal AI humanoid robot assistant and control centre.",
-"start_url": "/nexus-robot/",
+"start_url": "/nexus-robot/assistant.html",
 "scope": "/nexus-robot/",
 "display": "standalone",
-"display_override": ["standalone", "minimal-ui"],
 "background_color": "#07131f",
 "theme_color": "#07131f",
 "orientation": "portrait",
-"categories": ["technology", "utilities"],
 "icons": [
-  {
-    "src": "icons/icon-192-1.png",
-    "sizes": "192x192",
-    "type": "image/png",
-    "purpose": "any"
-  },
-  {
-    "src": "icons/icon-512-1.png",
-    "sizes": "512x512",
-    "type": "image/png",
-    "purpose": "any"
-  }
+{
+"src": "/nexus-robot/icons/icon-192-1.png",
+"sizes": "192x192",
+"type": "image/png",
+"purpose": "any"
+},
+{
+"src": "/nexus-robot/icons/icon-512-1.png",
+"sizes": "512x512",
+"type": "image/png",
+"purpose": "any"
+}
 ]
+}
