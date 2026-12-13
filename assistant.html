@@ -1,76 +1,86 @@
-<!doctype html>
-
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
-  <link rel="manifest" href="manifest.webmanifest">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07131f">
-<title>NEXUS — AI Assistant</title>
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-1.png">
-<link rel="apple-touch-icon" href="icons/icon-192-1.png">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="assistant.css">
-</head><body><header class="topbar">
-  <a class="back-link" href="index.html">←</a>
-  <div class="brand">
-    <div class="brand-mark">N</div>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131f">  <title>NEXUS — AI Assistant</title>  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-1.png">
+  <link rel="apple-touch-icon" href="icons/icon-192-1.png">  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+</head><body>  <header class="top-header">
+    <div class="logo">NEXUS</div>
+    <div class="header-status">● SYSTEM ONLINE</div>
+  </header>  <main class="assistant-page"><section class="assistant-heading">
+  <h1>AI Assistant</h1>
+  <p>Your intelligent NEXUS companion.</p>
+</section>
+
+<section class="chat-card">
+
+  <div class="chat-header">
     <div>
-      <h1>NEXUS</h1>
-      <p>AI ASSISTANT</p>
+      <strong>NEXUS AI</strong>
+      <span>● Online</span>
+    </div>
+
+    <div class="chat-actions">
+      <a href="history.html" class="clear-btn">History</a>
+      <button id="clearBtn" class="clear-btn">Clear</button>
     </div>
   </div>
-  <span class="demo-badge">CLOUD AI</span>
-</header><main class="assistant-main"><section class="assistant-title">
-  <p class="eyebrow">INTELLIGENCE SYSTEM</p>
-  <h2>Talk to NEXUS</h2>
-  <p class="muted">Your intelligent assistant is ready.</p>
-</section><section class="chat-card"><div class="chat-head">
-  <span class="online-dot"></span>
-  <div>
-    <strong>NEXUS AI</strong>
-    <small>Cloud AI assistant</small>
+
+  <div id="messages" class="messages">
+    <div class="bubble bot">
+      <b>NEXUS</b>
+      <p>Hello! I am NEXUS, your AI assistant. How can I help you today?</p>
+    </div>
   </div>
-  <div class="chat-actions">
-  <a href="history.html" class="clear-btn">History</a>
-  <button id="clearBtn" class="clear-btn">Clear</button>
+
+  <form id="chatForm" class="chat-form">
+    <input
+      type="text"
+      id="messageInput"
+      placeholder="Ask NEXUS anything..."
+      autocomplete="off"
+      required
+    >
+
+    <button type="submit" id="sendBtn">Send</button>
+  </form>
+
+  <div class="voice-controls">
+    <button id="micBtn" type="button">🎙 Voice</button>
+    <button id="speakToggle" type="button">🔊 Voice ON</button>
   </div>
-</div><div id="messages" class="messages" aria-live="polite">
-  <div class="bubble bot">
-    <b>NEXUS</b>
-    <p>Hello! I am NEXUS, your AI assistant. How can I help you today?</p>
-  </div>
-</div><form id="chatForm" class="composer">
-  <input
-    id="messageInput"
-    type="text"
-    placeholder="Message NEXUS..."
-    autocomplete="off"
-    maxlength="500"
-    required
-  >
-  <button class="send-btn" type="submit">➤</button>
-</form><div class="voice-row">
-  <button id="micBtn" class="voice-btn">🎙 Speak</button>
-  <button id="speakToggle" class="voice-btn">🔊 Voice replies: ON</button>
-</div><p id="voiceStatus" class="voice-status">
-  Voice input depends on browser support and microphone permission.
-</p></section><div class="disclaimer">
-  NEXUS AI connects through a cloud service. Avoid entering passwords or private information.
-</div></main><nav class="bottom-nav">
-  <<a class="nav-item" href="history.html"><span>◷</span>History</a><span>⌂</span>Home</a>
-  <button class="nav-item active"><span>◉</span>Assistant</button>
-  <a class="nav-item" href="index.html"><span>✣</span>Control</a>
-  <a class="nav-item" href="index.html"><span>▣</span>Vision</a>
-  <a class="nav-item" href="index.html"><span>◷</span>History</a>
-</nav><script src="https://arjunul2apis-byte.github.io/nexus-robot/assistant.js?v=999"></script><script>
-</script><script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(() => console.log("NEXUS Service Worker Ready"))
-      .catch(error => console.error("Service Worker Error:", error));
-  });
-}
-</script></body>
+
+  <p id="voiceStatus"></p>
+
+</section>
+
+  </main>  <nav class="bottom-nav">
+    <a class="nav-item" href="index.html">
+      <span>⌂</span>Home
+    </a><button class="nav-item active">
+  <span>◉</span>Assistant
+</button>
+
+<a class="nav-item" href="index.html">
+  <span>✣</span>Control
+</a>
+
+<a class="nav-item" href="index.html">
+  <span>▣</span>Vision
+</a>
+
+<a class="nav-item" href="history.html">
+  <span>◷</span>History
+</a>
+
+  </nav>  <script src="assistant.js?v=1000"></script>  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .catch(error => console.log("Service worker error:", error));
+      });
+    }
+  </script></body>
 </html>
