@@ -1,5 +1,7 @@
-
 const API_URL = "https://nexus-robot-eta.vercel.app/api/chat";
+
+const STORAGE_KEY = "nexus_conversations_v1";
+const ACTIVE_KEY = "nexus_active_conversation_v1";
 
 const messages = document.getElementById("messages");
 const form = document.getElementById("chatForm");
@@ -12,12 +14,103 @@ const clearBtn = document.getElementById("clearBtn");
 let voiceReplies = true;
 let busy = false;
 
-function addBubble(text, who) {
+let activeId = localStorage.getItem(ACTIVE_KEY);
+
+function getConversations() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function saveConversations(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function createConversation() {
+  const conversation = {
+    id: Date.now().toString(),
+    title: "New Conversation",
+    date: new Date().toISOString(),
+    messages: []
+  };
+
+  const conversations = getConversations();
+  conversations.unshift(conversation);
+
+  saveConversations(conversations);
+
+  activeId = conversation.id;
+  localStorage.setItem(ACTIVE_KEY, activeId);
+
+  return conversation;
+}
+
+function getActiveConversation() {
+  return getConversations().find(c => c.id === activeId);
+}
+
+function saveMessage(text, who) {
+  let conversation = getActiveConversation();
+
+  if (!conversation) {
+    conversation = createConversation();
+  }
+
+  conversation.messages.push({
+    text,
+    who,
+    time: new Date().toISOString()
+  });
+
+  if (conversation.messages.filter(m => m.who === "user").length === 1) {
+    conversation.title = text.slice(0, 40);
+  }
+
+  conversation.date = new Date().toISOString();
+
+  const conversations = getConversations();
+  const index = conversations.findIndex(c => c.id === conversation.id);
+
+  if (index !== -1) {
+    conversations[index] = conversation;
+  }
+
+  conversations.sort((a, b) =>
+    new Date(b.date) - new Date(a.date)
+  );
+
+  saveConversations(conversations);
+}
+
+function addBubble(text, who, save = true) {
   const bubble = document.createElement("div");
-  bubble.className = who === "user" ? "bubble user" : "bubble bot";
+
+  bubble.className = who === "user"
+    ? "bubble user"
+    : "bubble bot";
+
   bubble.textContent = text;
+
   messages.appendChild(bubble);
   messages.scrollTop = messages.scrollHeight;
+
+  if (save) {
+    saveMessage(text, who);
+  }
+}
+
+function loadConversation() {
+  const conversation = getActiveConversation();
+
+  if (!conversation) return;
+
+  messages.innerHTML = "";
+
+  conversation.messages.forEach(message => {
+    addBubble(message.text, message.who, false);
+  });
 }
 
 async function askNexus(message) {
@@ -45,10 +138,7 @@ async function askNexus(message) {
       throw new Error("Empty AI response.");
     }
 
-    const reply = data.reply;
-addBubble(reply, "bot");
-messages.scrollTop = messages.scrollHeight;
-  
+    addBubble(data.reply, "bot");
 
     if (voiceReplies) {
       speak(data.reply);
@@ -58,7 +148,9 @@ messages.scrollTop = messages.scrollHeight;
 
   } catch (error) {
     console.error("NEXUS error:", error);
+
     addBubble("Connection error: " + error.message, "bot");
+
     status.textContent = "Connection error.";
 
   } finally {
@@ -74,6 +166,7 @@ form.addEventListener("submit", function(event) {
   if (!message || busy) return;
 
   addBubble(message, "user");
+
   input.value = "";
 
   askNexus(message);
@@ -94,6 +187,7 @@ function speak(text) {
 if (toggle) {
   toggle.addEventListener("click", function() {
     voiceReplies = !voiceReplies;
+
     toggle.textContent = voiceReplies
       ? "🔊 Voice replies: ON"
       : "🔇 Voice replies: OFF";
@@ -107,12 +201,18 @@ if (toggle) {
 if (clearBtn) {
   clearBtn.addEventListener("click", function() {
     messages.innerHTML = "";
+
+    activeId = null;
+    localStorage.removeItem(ACTIVE_KEY);
+
+    status.textContent = "New conversation started.";
   });
 }
 
-if ("webkitSpeechRecognition" in window ||
-    "SpeechRecognition" in window) {
-
+if (
+  "webkitSpeechRecognition" in window ||
+  "SpeechRecognition" in window
+) {
   const SpeechRecognition =
     window.SpeechRecognition ||
     window.webkitSpeechRecognition;
@@ -123,17 +223,19 @@ if ("webkitSpeechRecognition" in window ||
   recognition.interimResults = false;
   recognition.lang = "en-IN";
 
-  mic.addEventListener("click", function() {
-    try {
-      recognition.start();
-      status.textContent = "Listening...";
-    } catch (error) {
-      status.textContent = "Microphone is busy.";
-    }
-  });
+  if (mic) {
+    mic.addEventListener("click", function() {
+      try {
+        recognition.start();
+        status.textContent = "Listening...";
+      } catch {
+        status.textContent = "Microphone is busy.";
+      }
+    });
+  }
 
   recognition.onresult = function(event) {
-   status.textContent = "SEND BUTTON WORKS!"; input.value = event.results[0][0].transcript;
+    input.value = event.results[0][0].transcript;
     form.requestSubmit();
   };
 
@@ -142,12 +244,16 @@ if ("webkitSpeechRecognition" in window ||
   };
 
   recognition.onend = function() {
-    if (!busy) status.textContent = "NEXUS is ready.";
+    if (!busy) {
+      status.textContent = "NEXUS is ready.";
+    }
   };
 
-} else {
+} else if (mic) {
   mic.disabled = true;
   status.textContent = "Voice input is not supported.";
 }
+
+loadConversation();
 
 status.textContent = "NEXUS is ready.";
