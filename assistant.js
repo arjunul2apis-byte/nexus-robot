@@ -14,7 +14,7 @@ let busy = false;
 
 function addBubble(text, who) {
   const bubble = document.createElement("div");
-  bubble.className = who === "user" ? "user-message" : "bot-message";
+  bubble.className = who === "user" ? "bubble user" : "bubble bot";
   bubble.textContent = text;
   messages.appendChild(bubble);
   messages.scrollTop = messages.scrollHeight;
