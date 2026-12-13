@@ -57,25 +57,25 @@
 </section>
 
   </main>  <nav class="bottom-nav">
-    <a class="nav-item" href="index.html">
-      <span>⌂</span>Home
-    </a><button class="nav-item active">
-  <span>◉</span>Assistant
-</button>
+  <a class="nav-item" href="index.html">
+    <span>⌂</span>
+    <small>Home</small>
+  </a>  <a class="nav-item active" href="assistant.html">
+    <span>◉</span>
+    <small>Assistant</small>
+  </a>  <a class="nav-item" href="index.html">
+    <span>✣</span>
+    <small>Control</small>
+  </a>  <a class="nav-item" href="index.html">
+    <span>▣</span>
+    <small>Vision</small>
+  </a>  <a class="nav-item" href="history.html">
+    <span>◷</span>
+    <small>History</small>
+  </a>
+</nav>
 
-<a class="nav-item" href="index.html">
-  <span>✣</span>Control
-</a>
-
-<a class="nav-item" href="index.html">
-  <span>▣</span>Vision
-</a>
-
-<a class="nav-item" href="history.html">
-  <span>◷</span>History
-</a>
-
-  </nav>  <script src="assistant.js?v=1000"></script>  <script>
+  <<script src="assistant.js?v=1000"></script>  <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./service-worker.js")
