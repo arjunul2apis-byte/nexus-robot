@@ -172,12 +172,46 @@ form.addEventListener("submit", function(event) {
   askNexus(message);
 });
 
+// SPEECH CLEANUP ONLY
+// Does not modify chat messages or conversation history.
+
+function cleanSpeechText(text) {
+  return String(text)
+
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/`([^`]*)`/g, "$1")
+
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, "$1")
+
+    .replace(/^\s{0,3}#{1,6}\s*/gm, "")
+    .replace(/^\s*>\s?/gm, "")
+    .replace(/^\s*[-*+]\s+/gm, "")
+    .replace(/^\s*\d+[.)]\s+/gm, "")
+
+    .replace(/(\*\*|__)(.*?)\1/g, "$2")
+    .replace(/(\*|_)(.*?)\1/g, "$2")
+    .replace(/~~(.*?)~~/g, "$1")
+
+    .replace(/https?:\/\/\S+/gi, " ")
+
+    .replace(/[\\*_#~|<>`{}\[\]]/g, " ")
+
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function speak(text) {
   if (!("speechSynthesis" in window)) return;
 
+  const cleanText = cleanSpeechText(text);
+
+  if (!cleanText) return;
+
   window.speechSynthesis.cancel();
 
-  const speech = new SpeechSynthesisUtterance(text);
+  const speech = new SpeechSynthesisUtterance(cleanText);
+
   speech.lang = "en-IN";
   speech.rate = 1;
 
